@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quick Redirect</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      height: 100vh;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .container {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 12px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+    .hint {
+      font-size: 12px;
+      margin-top: 10px;
+      color: #94a3b8;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>URL Redirector</h2>
+    <input id="urlInput" type="text" placeholder="Enter URL (https://...)" />
+    <button onclick="go()">Go</button>
+    <div class="hint">Example: https://google.com</div>
+  </div>
+
+  <script>
+    function go() {
+      let url = document.getElementById("urlInput").value.trim();
+
+      if (!url) {
+        alert("Please enter a URL");
+        return;
+      }
+
+      // Add https:// if missing
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "https://" + url;
+      }
+
+      window.location.href = url;
+    }
+
+    // Optional: press Enter to redirect
+    document.getElementById("urlInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {
+        go();
+      }
+    });
+  </script>
+</body>
+</html>
